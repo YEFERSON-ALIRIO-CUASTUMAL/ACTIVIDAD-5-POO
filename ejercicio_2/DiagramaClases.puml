@@ -1,0 +1,114 @@
+@startuml
+
+title Diagrama de clases - Sistema de Gestion Hotelera
+
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+
+class Huesped {
+    - nombre : String
+    - apellidos : String
+    - documento : String
+    - fechaIngreso : LocalDate
+    --
+    + Huesped(nombre, apellidos, documento, fechaIngreso)
+    + getNombre() : String
+    + getApellidos() : String
+    + getDocumento() : String
+    + getFechaIngreso() : LocalDate
+}
+
+class Habitacion {
+    - numero : int
+    - precioDia : double
+    - huesped : Huesped
+    --
+    + Habitacion(numero : int, precioDia : double)
+    + getNumero() : int
+    + getPrecioDia() : double
+    + getHuesped() : Huesped
+    + estaDisponible() : boolean
+    + ocupar(huesped : Huesped) : void
+    + liberar() : void
+}
+
+class Hotel {
+    - habitaciones : ArrayList<Habitacion>
+    --
+    + Hotel()
+    + getHabitaciones() : ArrayList<Habitacion>
+    + buscarHabitacion(numero : int) : Habitacion
+}
+
+class VentanaHotel {
+    - hotel : Hotel
+    --
+    + VentanaHotel()
+    - seleccionarSalida() : void
+    {static} + main(args : String[]) : void
+}
+
+class VentanaHabitaciones {
+    - hotel : Hotel
+    - modelo : DefaultTableModel
+    - tabla : JTable
+    --
+    + VentanaHabitaciones(hotel : Hotel)
+    + actualizarTabla() : void
+    - seleccionarHabitacion() : void
+}
+
+class VentanaIngreso {
+    - habitacion : Habitacion
+    - ventanaAnterior : VentanaHabitaciones
+    - nombre : JTextField
+    - apellidos : JTextField
+    - documento : JTextField
+    - fechaIngreso : JTextField
+    --
+    + VentanaIngreso(habitacion, ventanaAnterior)
+    - registrarIngreso() : void
+}
+
+class VentanaSalida {
+    - habitacion : Habitacion
+    - huesped : Huesped
+    - fechaSalida : JTextField
+    - dias : JLabel
+    - total : JLabel
+    - calcular : JButton
+    - registrar : JButton
+    --
+    + VentanaSalida(habitacion : Habitacion)
+    - validarFecha() : void
+    - calcularTotal() : void
+    - registrarSalida() : void
+}
+
+class JFrame <<Swing>>
+
+JFrame <|-- VentanaHotel
+JFrame <|-- VentanaHabitaciones
+JFrame <|-- VentanaIngreso
+JFrame <|-- VentanaSalida
+
+Hotel "1" *-- "10" Habitacion
+Habitacion "1" --> "0..1" Huesped
+
+VentanaHotel *-- Hotel
+VentanaHotel ..> VentanaHabitaciones
+VentanaHotel ..> VentanaSalida
+
+VentanaHabitaciones --> Hotel
+VentanaHabitaciones ..> Habitacion
+VentanaHabitaciones ..> VentanaIngreso
+
+VentanaIngreso --> Habitacion
+VentanaIngreso ..> Huesped
+VentanaIngreso --> VentanaHabitaciones
+
+VentanaSalida --> Habitacion
+VentanaSalida --> Huesped
+
+@enduml

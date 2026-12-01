@@ -1,0 +1,88 @@
+@startuml
+
+title Diagrama de clases - Sistema de Nomina
+
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+
+class Empleado {
+    - nombre : String
+    - apellidos : String
+    - cargo : String
+    - genero : String
+    - salarioDia : double
+    - diasTrabajados : int
+    - otrosIngresos : double
+    - salud : double
+    - pension : double
+    --
+    + Empleado(nombre, apellidos, cargo, genero, salarioDia, diasTrabajados, otrosIngresos, salud, pension)
+    + getNombre() : String
+    + getApellidos() : String
+    + calcularSalario() : double
+    + obtenerDatos() : String
+}
+
+class ListaEmpleados {
+    - empleados : ArrayList<Empleado>
+    --
+    + ListaEmpleados()
+    + agregarEmpleado(empleado : Empleado) : void
+    + getEmpleados() : ArrayList<Empleado>
+    + calcularNomina() : double
+    + guardarArchivo(carpeta : File) : void
+}
+
+class VentanaPrincipal {
+    - lista : ListaEmpleados
+    --
+    + VentanaPrincipal()
+    - guardarArchivo() : void
+}
+
+class VentanaAgregarEmpleado {
+    - nombre : JTextField
+    - apellidos : JTextField
+    - cargo : JComboBox<String>
+    - genero : JComboBox<String>
+    - salarioDia : JTextField
+    - diasTrabajados : JSpinner
+    - otrosIngresos : JTextField
+    - salud : JTextField
+    - pension : JTextField
+    - lista : ListaEmpleados
+    --
+    + VentanaAgregarEmpleado(lista : ListaEmpleados)
+    - guardarEmpleado() : void
+}
+
+class VentanaNomina {
+    + VentanaNomina(lista : ListaEmpleados)
+}
+
+class Principal {
+    {static} + main(args : String[]) : void
+}
+
+class JFrame <<Swing>>
+
+JFrame <|-- VentanaPrincipal
+JFrame <|-- VentanaAgregarEmpleado
+JFrame <|-- VentanaNomina
+
+ListaEmpleados "1" o-- "0..*" Empleado
+VentanaPrincipal "1" *-- "1" ListaEmpleados
+
+VentanaPrincipal ..> VentanaAgregarEmpleado
+VentanaPrincipal ..> VentanaNomina
+
+VentanaAgregarEmpleado --> ListaEmpleados
+VentanaAgregarEmpleado ..> Empleado
+
+VentanaNomina ..> ListaEmpleados
+VentanaNomina ..> Empleado
+
+Principal ..> VentanaPrincipal
+
+@enduml

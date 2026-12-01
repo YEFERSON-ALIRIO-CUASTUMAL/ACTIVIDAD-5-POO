@@ -1,0 +1,42 @@
+@startuml
+
+title Diagrama de casos de uso - Sistema de Nomina
+
+left to right direction
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Usuario" as Usuario
+
+rectangle "Sistema de Nomina" {
+
+    usecase "Agregar empleado" as UC1
+    usecase "Validar datos" as UC2
+    usecase "Calcular nomina" as UC3
+    usecase "Calcular salario mensual" as UC4
+    usecase "Consultar tabla de empleados" as UC5
+    usecase "Calcular total de nomina" as UC6
+    usecase "Guardar archivo" as UC7
+    usecase "Seleccionar carpeta" as UC8
+    usecase "Generar archivo Nomina.txt" as UC9
+    usecase "Salir del sistema" as UC10
+
+}
+
+Usuario -- UC1
+Usuario -- UC3
+Usuario -- UC7
+Usuario -- UC10
+
+UC1 ..> UC2 : <<include>>
+
+UC3 ..> UC4 : <<include>>
+UC3 ..> UC5 : <<include>>
+UC3 ..> UC6 : <<include>>
+
+UC7 ..> UC8 : <<include>>
+UC7 ..> UC9 : <<include>>
+
+@enduml
